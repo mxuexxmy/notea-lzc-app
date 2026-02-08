@@ -1,0 +1,36 @@
+{
+  "name": "Notea",
+  "package": "xyz.mxue.notea",
+  "description": "搭建专属知识库且功能丰富的工具",
+  "homepage": "https://github.com/notea-org/notea",
+  "author": "notea-org",
+  "app_features": [],
+  "subdomain": "notea",
+  "version": "0.0.1",
+  "iconPath": "logo.png",
+  "composePath": "docker-compose.yml",
+  "unsupported_platforms": [],
+  "lastRouteType": "from_compose",
+  "port_mappings": {
+    "notea_8080_3000": {
+      "use": true,
+      "type": "http",
+      "path": "/",
+      "targetPath": "/"
+    }
+  },
+  "image_minio_minio": {
+    "originalImage": "minio/minio",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/minio/minio:3f97c5651cb6662b",
+    "timestamp": "2025-04-26T14:46:51.820Z"
+  },
+  "minio_volume_/data_action": "emptyDir",
+  "minio_volume_/data_location": "app_data",
+  "image_cinwell_notea_main": {
+    "originalImage": "cinwell/notea:main",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/cinwell/notea:ee6f94f2bf9120cd",
+    "timestamp": "2025-04-26T14:47:22.461Z"
+  }
+}

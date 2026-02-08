@@ -1,0 +1,23 @@
+services:
+  minio:
+    image: minio/minio
+    container_name: notea-minio
+    volumes:
+      - ./minio_data:/data
+    environment:
+      MINIO_ROOT_USER: notea@123456
+      MINIO_ROOT_PASSWORD: notea@123456
+    command: server /data --console-address ":9001"
+
+  notea:
+    image: cinwell/notea:main
+    ports:
+      - "8080:3000"
+    environment:
+      STORE_ACCESS_KEY: notea@123456
+      STORE_SECRET_KEY: notea@123456
+      STORE_BUCKET: notea
+      STORE_END_POINT: http://minio:9000
+      PASSWORD: admin123
+      COOKIE_SECURE: "false"
+      BASE_URL: http://127.0.0.1:8080/

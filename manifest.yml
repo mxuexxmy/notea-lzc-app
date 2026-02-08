@@ -1,0 +1,35 @@
+lzc-sdk-version: "0.1"
+name: Notea
+package: xyz.mxue.notea
+version: 0.0.1
+description: 搭建专属知识库且功能丰富的工具
+homepage: https://github.com/notea-org/notea
+author: notea-org
+application:
+  subdomain: notea
+  background_task: false
+  multi_instance: false
+  gpu_accel: false
+  kvm_accel: false
+  usb_accel: false
+  routes:
+    - /=http://notea.xyz.mxue.notea.lzcapp:3000/
+services:
+  minio:
+    image: registry.lazycat.cloud/mxuexxmy/minio/minio:3f97c5651cb6662b
+    environment:
+      - MINIO_ROOT_USER=notea@123456
+      - MINIO_ROOT_PASSWORD=notea@123456
+    command: server /data --console-address ":9001"
+    binds:
+      - /lzcapp/var/data:/data
+  notea:
+    image: registry.lazycat.cloud/mxuexxmy/cinwell/notea:ee6f94f2bf9120cd
+    environment:
+      - STORE_ACCESS_KEY=notea@123456
+      - STORE_SECRET_KEY=notea@123456
+      - STORE_BUCKET=notea
+      - STORE_END_POINT=http://minio:9000
+      - PASSWORD=admin123
+      - COOKIE_SECURE=false
+      - BASE_URL=http://127.0.0.1:8080/
